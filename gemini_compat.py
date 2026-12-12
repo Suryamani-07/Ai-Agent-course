@@ -56,6 +56,7 @@ _SENSITIVE_QUERY_KEYS = (
 )
 _SECRET_PATTERNS = (
     re.compile(r"AIza[0-9A-Za-z_\-]{20,}"),
+    re.compile(r"AQ\.[0-9A-Za-z._\-]{16,}"),
     re.compile(r"sk-(?:proj-|svcacct-)?[0-9A-Za-z_\-]{16,}"),
     re.compile(r"(?i)(Bearer\s+)[0-9A-Za-z._\-]+"),
 )
@@ -88,7 +89,7 @@ def load_project_env() -> None:
 
 def _normalize_gemini_base_url(base_url: str, api_key: str) -> str:
     cleaned = base_url.strip()
-    if not cleaned and api_key.startswith("AIza"):
+    if not cleaned and api_key.startswith(("AIza", "AQ.")):
         return _GEMINI_OPENAI_BASE_URL
 
     if cleaned and "generativelanguage.googleapis.com" in cleaned:
